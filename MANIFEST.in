@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include ar_report *.css
+recursive-include ar_report *.csv
+recursive-include ar_report *.html
+recursive-include ar_report *.ico
+recursive-include ar_report *.js
+recursive-include ar_report *.json
+recursive-include ar_report *.md
+recursive-include ar_report *.png
+recursive-include ar_report *.py
+recursive-include ar_report *.svg
+recursive-include ar_report *.txt
+recursive-exclude ar_report *.pyc
