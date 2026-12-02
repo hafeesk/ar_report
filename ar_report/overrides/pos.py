@@ -1,3 +1,13 @@
+# your_app/overrides/pos.py
+#
+# hooks.py:
+# override_whitelisted_methods = {
+#     "erpnext.selling.page.point_of_sale.point_of_sale.get_items":
+#         "your_app.overrides.pos.get_items"
+# }
+
+import inspect
+
 import frappe
 from frappe.utils.nestedset import get_ancestors_of
 from erpnext.selling.page.point_of_sale.point_of_sale import get_items as _get_items
@@ -7,6 +17,9 @@ USE_ITEM_IMAGE_AS_FALLBACK = True  # False = always blank if group has no image
 
 @frappe.whitelist()
 def get_items(*args, **kwargs):
+	# Frappe passes form_dict (cmd, etc.) when **kwargs is accepted; keep only real params
+	allowed = inspect.signature(_get_items).parameters
+	kwargs = {k: v for k, v in kwargs.items() if k in allowed}
 	res = _get_items(*args, **kwargs)
 	items = (res or {}).get("items") or []
 	if not items:
